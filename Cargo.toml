@@ -1,0 +1,39 @@
+[package]
+name = "nethunter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "NetHunter — Network Intelligence Scanner: auditoría de redes defensiva y autorizada"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "serde", "std"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
+if-addrs = "0.15.0"
+ipnet = { version = "2.12.3", features = ["serde"] }
+ratatui = "0.29.0"
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio", "sqlite"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "sync", "io-util"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12", "logging"] }
+tokio-util = "0.7.20"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+x509-parser = "0.18.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+dbg_macro = "warn"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["test-util", "macros", "rt-multi-thread"] }

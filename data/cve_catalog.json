@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "description": "Catálogo de NetHunter: vulnerabilidades conocidas (kind=cve) y software fuera de soporte (kind=eol). La coincidencia por versión es siempre informativa (hallazgo potencial): las distribuciones aplican parches sin cambiar la versión. Rangos: from (incluido), to_excluding (excluido), exact.",
+  "entries": [
+    {
+      "id": "CVE-2024-6387", "kind": "cve", "product": "OpenSSH", "severity": "high",
+      "title": "OpenSSH: condición de carrera en el manejador de señales de sshd (regreSSHion)",
+      "description": "Una condición de carrera en el manejador de SIGALRM de sshd puede permitir la ejecución remota de código sin autenticación en sistemas glibc.",
+      "recommendation": "Actualice OpenSSH a 9.8p1 o posterior, o aplique el parche de su distribución. Como mitigación temporal, LoginGraceTime 0 (expone a denegación de servicio).",
+      "affected": [ { "to_excluding": "4.4p1" }, { "from": "8.5p1", "to_excluding": "9.8p1" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2024-6387"]
+    },
+    {
+      "id": "CVE-2023-48795", "kind": "cve", "product": "OpenSSH", "severity": "medium",
+      "title": "SSH: truncamiento de prefijo del canal seguro (Terrapin)",
+      "description": "Un atacante en posición de intermediario puede eliminar mensajes al inicio del canal cifrado con ChaCha20-Poly1305 o modos CBC con EtM, degradando extensiones de seguridad.",
+      "recommendation": "Actualice a OpenSSH 9.6p1 o posterior (intercambio de claves estricto) o desactive chacha20-poly1305@openssh.com y los MAC *-etm@openssh.com.",
+      "affected": [ { "to_excluding": "9.6p1" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2023-48795", "https://terrapin-attack.com"]
+    },
+    {
+      "id": "CVE-2023-48795", "kind": "cve", "product": "Dropbear", "severity": "medium",
+      "title": "SSH: truncamiento de prefijo del canal seguro (Terrapin)",
+      "description": "Un atacante en posición de intermediario puede eliminar mensajes al inicio del canal cifrado, degradando extensiones de seguridad.",
+      "recommendation": "Actualice Dropbear a 2024.84 o posterior (intercambio de claves estricto) o el firmware del dispositivo.",
+      "affected": [ { "to_excluding": "2024.84" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2023-48795"]
+    },
+    {
+      "id": "CVE-2018-15473", "kind": "cve", "product": "OpenSSH", "severity": "medium",
+      "title": "OpenSSH: enumeración de usuarios",
+      "description": "Las diferencias en la respuesta a solicitudes de autenticación mal formadas permiten averiguar si un usuario existe.",
+      "recommendation": "Actualice OpenSSH a 7.8 o posterior.",
+      "affected": [ { "to_excluding": "7.8" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2018-15473"]
+    },
+    {
+      "id": "CVE-2011-2523", "kind": "cve", "product": "vsftpd", "severity": "critical",
+      "title": "vsftpd 2.3.4: puerta trasera en el código distribuido",
+      "description": "El archivo de vsftpd 2.3.4 distribuido en 2011 contenía una puerta trasera que abre una shell al usar un nombre de usuario que termina en ':)'.",
+      "recommendation": "Sustituya el binario por una versión oficial verificada y actual de vsftpd y revise la integridad del sistema.",
+      "affected": [ { "exact": "2.3.4" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2011-2523"]
+    },
+    {
+      "id": "CVE-2015-3306", "kind": "cve", "product": "ProFTPD", "severity": "critical",
+      "title": "ProFTPD mod_copy: copia de archivos sin autenticación",
+      "description": "El módulo mod_copy permite usar SITE CPFR/CPTO sin autenticarse para leer y escribir archivos arbitrarios.",
+      "recommendation": "Actualice ProFTPD a 1.3.5a o posterior, o desactive mod_copy.",
+      "affected": [ { "from": "1.3.5", "to_excluding": "1.3.5a" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2015-3306"]
+    },
+    {
+      "id": "CVE-2021-41773", "kind": "cve", "product": "Apache httpd", "severity": "high",
+      "title": "Apache httpd 2.4.49: recorrido de rutas",
+      "description": "Un cambio en la normalización de rutas permite acceder a archivos fuera de la raíz documental y, con CGI activo, ejecutar código.",
+      "recommendation": "Actualice Apache httpd a 2.4.51 o posterior.",
+      "affected": [ { "exact": "2.4.49" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2021-41773"]
+    },
+    {
+      "id": "CVE-2021-42013", "kind": "cve", "product": "Apache httpd", "severity": "critical",
+      "title": "Apache httpd 2.4.49/2.4.50: recorrido de rutas y ejecución remota",
+      "description": "La corrección de CVE-2021-41773 fue incompleta; el recorrido de rutas sigue siendo posible y puede derivar en ejecución de código.",
+      "recommendation": "Actualice Apache httpd a 2.4.51 o posterior.",
+      "affected": [ { "from": "2.4.49", "to_excluding": "2.4.51" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2021-42013"]
+    },
+    {
+      "id": "CVE-2013-2028", "kind": "cve", "product": "nginx", "severity": "high",
+      "title": "nginx: desbordamiento de pila en codificación chunked",
+      "description": "Una petición con codificación chunked manipulada puede provocar un desbordamiento de pila y la ejecución de código.",
+      "recommendation": "Actualice nginx a una versión soportada.",
+      "affected": [ { "from": "1.3.9", "to_excluding": "1.4.1" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2013-2028"]
+    },
+    {
+      "id": "CVE-2019-10149", "kind": "cve", "product": "Exim", "severity": "critical",
+      "title": "Exim: ejecución remota de comandos en la validación del destinatario",
+      "description": "Una validación incorrecta de la dirección del destinatario permite ejecutar comandos como root.",
+      "recommendation": "Actualice Exim a 4.92 o posterior.",
+      "affected": [ { "from": "4.87", "to_excluding": "4.92" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2019-10149"]
+    },
+    {
+      "id": "CVE-2017-7269", "kind": "cve", "product": "Microsoft IIS", "severity": "critical",
+      "title": "IIS 6.0 WebDAV: desbordamiento de búfer en PROPFIND",
+      "description": "Un desbordamiento en ScStoragePathFromUrl del servicio WebDAV de IIS 6.0 permite ejecutar código remoto.",
+      "recommendation": "Migre a una versión soportada de Windows Server e IIS; mientras tanto, desactive WebDAV.",
+      "affected": [ { "exact": "6.0" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2017-7269"]
+    },
+    {
+      "id": "CVE-2014-0160", "kind": "cve", "product": "OpenSSL", "severity": "high",
+      "title": "OpenSSL: lectura de memoria fuera de límites en heartbeat (Heartbleed)",
+      "description": "La extensión heartbeat permite leer hasta 64 KB de memoria del proceso por petición, incluidas claves privadas.",
+      "recommendation": "Actualice OpenSSL, regenere las claves privadas y revoque los certificados afectados.",
+      "affected": [ { "from": "1.0.1", "to_excluding": "1.0.1g" } ],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2014-0160"]
+    },
+    {
+      "id": "EOL-OPENSSL", "kind": "eol", "product": "OpenSSL", "severity": "medium",
+      "title": "OpenSSL fuera de soporte",
+      "description": "Las ramas de OpenSSL anteriores a 3.0 no reciben actualizaciones de seguridad públicas (1.1.1 terminó en septiembre de 2023).",
+      "recommendation": "Actualice a una rama de OpenSSL con soporte (3.x).",
+      "affected": [ { "to_excluding": "3.0" } ], "references": ["https://openssl-library.org/policies/releasestrat/"]
+    },
+    {
+      "id": "EOL-PHP", "kind": "eol", "product": "PHP", "severity": "medium",
+      "title": "PHP fuera de soporte",
+      "description": "Las ramas de PHP anteriores a 8.2 ya no reciben correcciones de seguridad.",
+      "recommendation": "Actualice a una rama de PHP con soporte y oculte la cabecera X-Powered-By (expose_php = Off).",
+      "affected": [ { "to_excluding": "8.2" } ], "references": ["https://www.php.net/supported-versions.php"]
+    },
+    {
+      "id": "EOL-APACHE", "kind": "eol", "product": "Apache httpd", "severity": "medium",
+      "title": "Apache httpd fuera de soporte",
+      "description": "Las ramas de Apache httpd anteriores a 2.4 (2.2, 2.0, 1.3) no reciben actualizaciones desde 2018.",
+      "recommendation": "Migre a Apache httpd 2.4 actualizado.",
+      "affected": [ { "to_excluding": "2.4" } ], "references": ["https://httpd.apache.org/"]
+    },
+    {
+      "id": "EOL-IIS", "kind": "eol", "product": "Microsoft IIS", "severity": "medium",
+      "title": "Microsoft IIS en una versión de Windows Server fuera de soporte",
+      "description": "Las versiones de IIS anteriores a 10.0 corresponden a Windows Server 2012 R2 o anteriores, fuera de soporte.",
+      "recommendation": "Migre a una versión de Windows Server con soporte.",
+      "affected": [ { "to_excluding": "10.0" } ], "references": ["https://learn.microsoft.com/lifecycle/"]
+    }
+  ]
+}
